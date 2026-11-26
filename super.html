@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="robots" content="noindex">
+  <title>Süper Panel</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="app-header">
+    <div><h1>Süper Panel</h1><div class="sub">Tüm işletmeler · abonelik yönetimi</div></div>
+    <div style="display:flex;gap:14px;align-items:center"><a href="/">Ana sayfa</a><button class="link" id="logoutBtn" hidden>Çıkış</button></div>
+  </header>
+  <main class="container-wide">
+    <div id="loginView" class="login-box card">
+      <h2>Yönetici girişi</h2>
+      <p class="muted">Platform sahibi paneli</p>
+      <label for="password">Şifre</label>
+      <input type="password" id="password" placeholder="Süper şifre" autocomplete="current-password">
+      <button class="btn btn-primary" id="loginBtn">Giriş</button>
+      <p id="loginError" style="color:var(--danger);margin:12px 0 0;font-size:.9rem"></p>
+    </div>
+
+    <div id="dashView" hidden>
+      <div id="banners"></div>
+      <div class="stats" id="stats"></div>
+
+      <div class="card">
+        <h2>Yeni işletme</h2>
+        <p class="muted">Müşterinize hesap açın. Link ve şifre oluşur, hazır WhatsApp mesajını kopyalayıp gönderirsiniz.</p>
+        <label for="newName">İşletme adı</label>
+        <input type="text" id="newName" placeholder="Örn. Ali Berber / Yıldız Kuaför" maxlength="60">
+        <div class="row">
+          <div><label for="newType">İşletme türü</label>
+            <select id="newType">
+              <option value="berber">Erkek berber</option>
+              <option value="kuafor">Kadın kuaför</option>
+              <option value="unisex">Karma salon (kadın + erkek)</option>
+            </select>
+          </div>
+          <div><label for="newSlug">Link adı (boşsa otomatik)</label><input type="text" id="newSlug" placeholder="ali-berber"></div>
+        </div>
+        <div class="row">
+          <div><label for="newPass">Panel şifresi (boşsa otomatik)</label><input type="text" id="newPass" placeholder="otomatik üretilir"></div>
+          <div><label for="newPlan">Plan</label><select id="newPlan"><option value="deneme">Deneme (7 gün)</option><option value="standart">Standart (30 gün)</option><option value="pro">Pro (30 gün)</option></select></div>
+        </div>
+        <div class="row">
+          <div><label for="newFee">Aylık ücret (₺)</label><input type="number" id="newFee" value="399" min="0"></div>
+          <div></div>
+        </div>
+        <p class="small muted" style="margin:-6px 0 12px">Tür seçince hizmet listesi otomatik dolu gelir (sonra panelden değiştirebilirsiniz).</p>
+        <label for="newWa">İşletme WhatsApp numarası (isteğe bağlı)</label>
+        <input type="tel" id="newWa" placeholder="05xx xxx xx xx">
+        <button class="btn btn-primary" id="createBtn">İşletme Oluştur</button>
+        <div id="createResult"></div>
+      </div>
+
+      <div class="card"><h2>İşletmeler</h2><div id="bizList" style="margin-top:10px"></div></div>
+
+      <div class="card">
+        <h2>Platform ayarları</h2>
+        <p class="muted">Ana sayfadaki (tanıtım sayfası) bilgiler ve abonelik kuralı.</p>
+        <label for="pName">Platform adı</label><input type="text" id="pName" maxlength="40">
+        <label for="pWa">İletişim WhatsApp numaranız</label><input type="tel" id="pWa" placeholder="05xx xxx xx xx">
+        <label for="pPrice">Fiyat yazısı (tanıtım sayfasında)</label><input type="text" id="pPrice" placeholder="Örn. 399 ₺/ay" maxlength="40">
+        <label class="switch"><input type="checkbox" id="pEnforce">Süresi 3 günden fazla dolan işletmeyi otomatik kapat</label>
+        <button class="btn btn-dark" id="platBtn">Kaydet</button>
+      </div>
+
+      <div class="card">
+        <h2>Demo işletmeler</h2>
+        <p class="muted">Satış sunumunda kullanılan 3 demo (/demo, /demo-kuafor, /demo-karma) her gün otomatik yenilenir. Bozulduysa ilk haline döndürün.</p>
+        <button class="btn btn-outline" id="demoReset" style="margin-bottom:18px">Demoları sıfırla</button>
+        <h2>Yedek</h2>
+        <p class="muted">Ücretsiz Render paketinde her kod güncellemesinde veriler sıfırlanabilir. Önemli bir değişiklikten önce yedek indirin; gerekirse buradan geri yükleyin.</p>
+        <div class="row"><button class="btn btn-outline" id="bkBtn">Yedeği indir</button><button class="btn btn-outline" id="rsBtn">Yedekten geri yükle</button></div>
+        <input type="file" id="rsFile" accept=".json,application/json" hidden>
+        <p id="bkMsg" class="muted" style="margin:10px 0 0"></p>
+      </div>
+
+      <div class="card">
+        <h2>Süper şifre değiştir</h2>
+        <label for="curPass">Mevcut</label><input type="password" id="curPass" autocomplete="current-password">
+        <label for="newSuper">Yeni (en az 8 karakter)</label><input type="password" id="newSuper" autocomplete="new-password">
+        <button class="btn btn-dark" id="passBtn">Güncelle</button>
+        <p id="passMsg" class="muted" style="margin:10px 0 0"></p>
+      </div>
+    </div>
+  </main>
+  <div class="toast" id="toast"></div>
+  <script src="/super.js"></script>
+</body>
+</html>

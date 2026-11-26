@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="robots" content="noindex">
+  <title>İşletme Paneli</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="app-header">
+    <div><h1 id="hTitle">İşletme Paneli</h1><div class="sub" id="hSub">Randevu yönetimi</div></div>
+    <div style="display:flex;gap:14px;align-items:center">
+      <a id="custLink" href="#" target="_blank" hidden>Müşteri sayfası</a>
+      <button class="link" id="logoutBtn" hidden>Çıkış</button>
+    </div>
+  </header>
+  <main class="container-wide">
+    <div id="loginView" class="login-box card">
+      <h2>Giriş</h2>
+      <p class="muted">İşletme paneli şifrenizi yazın</p>
+      <label for="password">Şifre</label>
+      <input type="password" id="password" placeholder="Şifre" autocomplete="current-password">
+      <button class="btn btn-primary" id="loginBtn">Giriş Yap</button>
+      <p id="loginError" style="color:var(--danger);margin:12px 0 0;font-size:.9rem"></p>
+    </div>
+
+    <div id="dashView" hidden>
+      <div id="banners"></div>
+
+      <section id="tab-bookings">
+        <div class="stats six" id="stats"></div>
+        <div class="datenav">
+          <button class="btn btn-outline" id="prevDay" aria-label="Önceki gün">‹</button>
+          <div class="mid" id="dateLabel"></div>
+          <button class="btn btn-outline" id="nextDay" aria-label="Sonraki gün">›</button>
+        </div>
+        <div class="seg" id="quickDays"></div>
+        <div class="seg" id="statusSeg"></div>
+        <div class="seg" id="staffSeg" hidden></div>
+        <button class="btn btn-outline btn-sm" id="remBtn" style="margin-bottom:12px">📨 Yarınki randevulara hatırlatma gönder</button>
+        <div style="display:flex;gap:8px;margin-bottom:12px">
+          <input type="search" id="filterQ" placeholder="İsim / telefon / kod ara…" style="margin:0">
+          <button class="btn btn-primary btn-sm" id="addBtn" style="min-height:48px;white-space:nowrap">+ Randevu</button>
+        </div>
+        <div id="waitCard"></div>
+        <div id="list"></div>
+      </section>
+
+      <section id="tab-calendar" hidden>
+        <div class="datenav">
+          <button class="btn btn-outline" id="cPrev" aria-label="Önceki gün">‹</button>
+          <div class="mid" id="cLabel"></div>
+          <button class="btn btn-outline" id="cNext" aria-label="Sonraki gün">›</button>
+        </div>
+        <div style="display:flex;gap:8px;margin-bottom:10px">
+          <button class="btn btn-outline btn-sm" id="cToday">Bugün</button>
+          <button class="btn btn-outline btn-sm" id="blockBtn">⛔ Saat / gün kapat</button>
+          <button class="btn btn-primary btn-sm" id="cAdd">+ Randevu</button>
+        </div>
+        <div id="calBox"></div>
+        <div class="legend"><span><i style="background:#dcfce7"></i>Onaylı</span><span><i style="background:#fef3c7"></i>Bekleyen</span><span><i style="background:#dbeafe"></i>Tamamlandı</span><span><i style="background:#e2e8f0"></i>Kapalı / blok</span></div>
+        <div id="blockList"></div>
+      </section>
+
+      <section id="tab-customers" hidden>
+        <input type="search" id="custQ" placeholder="Müşteri ara (isim / telefon / not)…">
+        <div id="custList"></div>
+      </section>
+
+      <section id="tab-report" hidden>
+        <div class="seg" id="rangeSeg"></div>
+        <div id="reportBox"></div>
+      </section>
+
+      <section id="tab-settings" hidden></section>
+
+      <section id="tab-share" hidden>
+        <div class="card">
+          <h2>Müşteri linkiniz</h2>
+          <p class="muted">Müşterileriniz bu linke tıklayıp randevu alır. Uygulama indirmeleri gerekmez. Link WhatsApp’ta işletme adınızla önizlenir.</p>
+          <div class="link-box" id="shareUrl"></div>
+          <div class="row">
+            <button class="btn btn-outline" id="copyBtn">Linki kopyala</button>
+            <a class="btn btn-wa" id="waShare" target="_blank" rel="noopener">WhatsApp'ta paylaş</a>
+          </div>
+        </div>
+        <div class="card" style="text-align:center">
+          <h2>QR kod</h2>
+          <p class="muted">Vitrine, aynaya veya kartvizite koyun. Müşteri kamerayla okutunca randevu sayfası açılır.</p>
+          <canvas id="qr" style="max-width:100%;border:1px solid var(--border);border-radius:12px"></canvas>
+          <div class="row" style="margin-top:12px">
+            <button class="btn btn-outline" id="qrDl">PNG indir</button>
+            <button class="btn btn-dark" id="qrPrint">Afiş yazdır</button>
+          </div>
+        </div>
+        <div class="card">
+          <h2>Paneli telefona ekleyin</h2>
+          <p class="small" style="margin:0 0 6px"><b>iPhone (Safari):</b> Paylaş simgesi → "Ana Ekrana Ekle"</p>
+          <p class="small" style="margin:0"><b>Android (Chrome):</b> ⋮ menü → "Ana ekrana ekle" / "Uygulamayı yükle"</p>
+        </div>
+      </section>
+    </div>
+  </main>
+  <nav class="nav" id="nav" hidden>
+    <button data-tab="bookings" class="active"><span class="ni">📋</span>Randevular<span class="dot" id="navDot" hidden></span></button>
+    <button data-tab="calendar"><span class="ni">🗓️</span>Takvim</button>
+    <button data-tab="customers"><span class="ni">👥</span>Müşteriler</button>
+    <button data-tab="report"><span class="ni">📊</span>Rapor</button>
+    <button data-tab="settings"><span class="ni">⚙️</span>Ayarlar</button>
+    <button data-tab="share"><span class="ni">🔗</span>Paylaş</button>
+  </nav>
+  <div id="modalRoot"></div>
+  <div class="toast" id="toast"></div>
+  <script src="/common.js"></script>
+  <script src="/qrcode.js"></script>
+  <script src="/admin.js"></script>
+</body>
+</html>

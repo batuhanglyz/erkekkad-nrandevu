@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f172a">
+  <title>Berber ve Kuaför Online Randevu Sistemi — Kadın & Erkek, Tek Çatı</title>
+  <meta name="description" content="Erkek berberi, kadın kuaförü ve karma salonlar için online randevu: çoklu hizmet, uzman seçimi, bekleme listesi, müşteri kartı ve raporlar. Uygulama indirmek yok, kurulum 5 dakika.">
+  <meta property="og:title" content="Berber ve Kuaför Online Randevu Sistemi">
+  <meta property="og:description" content="Kadın ve erkek hizmetleri tek sistemde. Müşterileriniz tek linkle 7/24 randevu alsın.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    body{background:#fff}
+    .lp-hero{background:radial-gradient(900px 400px at 85% -10%,#7c3aed55,transparent),radial-gradient(700px 360px at 0% 110%,#16a34a44,transparent),#0f172a;color:#fff;padding:54px 20px 64px;padding-top:calc(54px + env(safe-area-inset-top,0px));text-align:center}
+    .lp-hero .in{max-width:720px;margin:0 auto}
+    .brand{font-weight:800;letter-spacing:-.02em;opacity:.9;margin-bottom:20px;font-size:1.05rem}
+    .lp-hero h1{font-size:clamp(1.9rem,6vw,3rem);line-height:1.1;font-weight:800;margin-bottom:14px}
+    .lp-hero h1 em{font-style:normal;background:linear-gradient(90deg,#4ade80,#c084fc);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .lp-hero p{font-size:1.05rem;opacity:.85;max-width:560px;margin:0 auto 24px}
+    .lp-cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.lp-cta .btn{width:auto;padding:14px 22px}
+    .lp-sec{max-width:980px;margin:0 auto;padding:44px 20px 6px}.lp-sec>h2{font-size:1.6rem;text-align:center;margin-bottom:6px}.lp-sec>.sub{text-align:center;color:var(--muted);margin:0 0 26px}
+    .trio{display:grid;gap:14px}@media(min-width:760px){.trio{grid-template-columns:repeat(3,1fr)}}
+    .persona{border-radius:22px;padding:22px;color:#fff;display:block;text-decoration:none;box-shadow:var(--shadow);transition:transform .15s}
+    .persona:hover{transform:translateY(-3px)}.persona .e{font-size:2rem}.persona h3{font-size:1.2rem;margin:6px 0}.persona p{margin:0 0 12px;font-size:.9rem;opacity:.92}.persona span{font-weight:800;font-size:.9rem}
+    .p1{background:linear-gradient(135deg,#15803d,#166534)}.p2{background:linear-gradient(135deg,#db2777,#9d174d)}.p3{background:linear-gradient(135deg,#7c3aed,#4c1d95)}
+    .feats{display:grid;gap:12px}@media(min-width:620px){.feats{grid-template-columns:repeat(2,1fr)}}@media(min-width:900px){.feats{grid-template-columns:repeat(3,1fr)}}
+    .feat{background:#f8fafc;border:1px solid var(--border);border-radius:18px;padding:18px}.feat .e{font-size:1.5rem}.feat h3{font-size:1rem;margin:6px 0 4px}.feat p{margin:0;color:var(--muted);font-size:.88rem}
+    .steps{display:grid;gap:12px;counter-reset:s}@media(min-width:700px){.steps{grid-template-columns:repeat(3,1fr)}}
+    .stp{background:#fff;border:1px solid var(--border);border-radius:18px;padding:18px;position:relative}.stp:before{counter-increment:s;content:counter(s);position:absolute;top:-12px;left:16px;background:var(--dark);color:#fff;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.85rem}
+    .stp h3{font-size:1rem;margin:4px 0}.stp p{margin:0;font-size:.88rem;color:var(--muted)}
+    .price{background:linear-gradient(135deg,#0f172a,#1e293b);color:#fff;border-radius:24px;padding:28px;text-align:center}.price .big{font-size:2.2rem;font-weight:800;margin:6px 0 12px}.price ul{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:6px;font-size:.95rem;opacity:.9}.price ul li:before{content:'✓ ';color:#4ade80;font-weight:800}
+    .faq{border:1px solid var(--border);border-radius:14px;padding:14px 16px;margin-bottom:8px}.faq summary{cursor:pointer;font-weight:700}.faq p{margin:8px 0 0;color:var(--muted);font-size:.92rem}
+  </style>
+</head>
+<body>
+  <header class="lp-hero"><div class="in">
+    <div class="brand">✂️ <span id="brand">RandevuPro</span></div>
+    <h1>Erkek berberi de, kadın kuaförü de <em>tek çatıda</em></h1>
+    <p>Müşterileriniz tek linkle 7/24 randevu alsın. Telefonla uğraşmayın, boş saatleriniz dolsun. Uygulama indirmek yok, kurulum 5 dakika.</p>
+    <div class="lp-cta" id="cta"></div>
+  </div></header>
+
+  <section class="lp-sec"><h2>Her salon türüne uygun</h2><p class="sub">Aynı sistem; hizmetler, uzmanlar ve ekranlar işletmenize göre şekillenir.</p>
+    <div class="trio">
+      <a class="persona p1" href="/demo"><div class="e">💈</div><h3>Erkek berber</h3><p>Saç, sakal, damat tıraşı, çocuk tıraşı. Hızlı ve sade randevu.</p><span>Demoyu dene →</span></a>
+      <a class="persona p2" href="/demo-kuafor"><div class="e">💇‍♀️</div><h3>Kadın kuaför</h3><p>Kesim, boya, röfle, keratin, gelin başı. Çoklu hizmet ve “’den başlayan” fiyat.</p><span>Demoyu dene →</span></a>
+      <a class="persona p3" href="/demo-karma"><div class="e">👫</div><h3>Karma salon (kadın + erkek)</h3><p>Erkek / Kadın / Çocuk sekmeleri; berber ve stilist ayrı ayrı çalışır.</p><span>Demoyu dene →</span></a>
+    </div>
+  </section>
+
+  <section class="lp-sec"><h2>Neler var?</h2><p class="sub">Booksy, Fresha gibi büyük salon yazılımlarında bulunan özelliklerin sade hali.</p>
+    <div class="feats">
+      <div class="feat"><div class="e">🛒</div><h3>Birden fazla hizmet, tek randevu</h3><p>Kesim + boya + fön tek seferde; süre ve fiyat otomatik toplanır.</p></div>
+      <div class="feat"><div class="e">💈</div><h3>Uzman seçimi ve vardiya</h3><p>Her uzmanın hizmetleri, çalışma saati ve izin günü ayrı. “Fark etmez” seçeneği.</p></div>
+      <div class="feat"><div class="e">🗓️</div><h3>Usta sütunlu takvim</h3><p>Günü bir bakışta görün; boşluğa dokunup randevu ekleyin, izin/öğle arası kapatın.</p></div>
+      <div class="feat"><div class="e">👥</div><h3>Müşteri kartları ve notlar</h3><p>Ziyaret geçmişi, harcama, “gelmedi” sayısı ve özel notlar (örn. 1 numara yan, boya tonu).</p></div>
+      <div class="feat"><div class="e">⏳</div><h3>Bekleme listesi</h3><p>Gün doluysa müşteri listeye yazılır; yer açılınca tek dokunuşla WhatsApp’tan haber verin.</p></div>
+      <div class="feat"><div class="e">📊</div><h3>Grafikli raporlar</h3><p>Günlük randevu ve ciro, popüler hizmetler, uzman performansı, yoğun saatler, erkek/kadın dağılımı.</p></div>
+      <div class="feat"><div class="e">💬</div><h3>WhatsApp hatırlatma</h3><p>Yarınki randevulara tek dokunuşla hazır mesaj. Gelmeyenleri azaltır.</p></div>
+      <div class="feat"><div class="e">🛡️</div><h3>Gelmeyene karşı koruma</h3><p>Tekrar gelmeyen numaralar otomatik engellenir; online iptal süresi belirlenir.</p></div>
+      <div class="feat"><div class="e">📱</div><h3>Telefondan yönetim</h3><p>Panel telefona uygulama gibi eklenir. Link WhatsApp’ta işletme adıyla önizlenir, QR afişi hazır.</p></div>
+    </div>
+  </section>
+
+  <section class="lp-sec"><h2>Nasıl çalışır?</h2><p class="sub">Siz hiçbir şey kurmazsınız.</p>
+    <div class="steps">
+      <div class="stp"><h3>Kurulum bizden</h3><p>İşletmenizi, hizmetlerinizi ve fiyatlarınızı gireriz; size link + panel şifresi gelir.</p></div>
+      <div class="stp"><h3>Linki paylaşın</h3><p>WhatsApp, Instagram, Google profili ya da QR afiş. Müşteri hizmet, uzman ve saat seçer.</p></div>
+      <div class="stp"><h3>Panelden yönetin</h3><p>Randevuyu onaylayın, taşıyın, tamamlayın. Gün sonunda cironuzu raporda görün.</p></div>
+    </div>
+  </section>
+
+  <section class="lp-sec"><div class="price">
+    <b>Kurucu üye fiyatı</b>
+    <div class="big" id="price">Hemen sorun</div>
+    <ul><li>Sınırsız randevu, hizmet ve uzman</li><li>Kendi linkiniz ve QR kodunuz</li><li>WhatsApp bağlantısı ve hatırlatmalar</li><li>Kurulum ücretsiz</li><li>7 gün ücretsiz deneme</li></ul>
+    <div class="lp-cta" id="cta2"></div>
+  </div></section>
+
+  <section class="lp-sec"><h2>Sık sorulanlar</h2>
+    <details class="faq"><summary>Müşterilerim bir şey indirmek zorunda mı?</summary><p>Hayır. Telefondaki tarayıcıdan linke girmeleri yeterli. Kayıt veya şifre de yok.</p></details>
+    <details class="faq"><summary>Kadın ve erkek hizmetlerini aynı yerde verebilir miyim?</summary><p>Evet. Karma salon türünde müşteri önce Erkek / Kadın / Çocuk sekmesinden hizmeti seçer; berberiniz yalnızca erkek, stilistiniz yalnızca kadın hizmetlerinde görünür.</p></details>
+    <details class="faq"><summary>Boya + kesim + fön gibi birden fazla hizmet alınabilir mi?</summary><p>Evet. Hizmetler tek randevuda toplanır; süre ve fiyat otomatik hesaplanır.</p></details>
+    <details class="faq"><summary>Anne-kız aynı telefonla randevu alabilir mi?</summary><p>Evet. Farklı ad yazarak aynı numarayla birden fazla randevu alınabilir (limiti siz belirlersiniz).</p></details>
+    <details class="faq"><summary>Bir müşteri sürekli randevu alıp gelmezse?</summary><p>Panelde “Gelmedi” işaretlersiniz. Belirlediğiniz sayıda gelmeyen numara online randevu alamaz.</p></details>
+    <details class="faq"><summary>Sözleşme var mı?</summary><p>Hayır, aylık çalışır. Beğenmezseniz istediğiniz zaman bırakırsınız.</p></details>
+  </section>
+  <div class="foot" style="padding-top:28px">© RandevuPro · <a href="/super">Yönetim</a></div>
+  <script src="/home.js"></script>
+</body>
+</html>

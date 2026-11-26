@@ -1,0 +1,14 @@
+{
+  "name": "randevupro",
+  "version": "4.0.0",
+  "description": "Berber + kuaför (kadın & erkek) çoklu işletme online randevu sistemi",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test:api": "node tests/api.test.js",
+    "test:ui": "node tests/ui.test.js"
+  },
+  "engines": { "node": ">=18" },
+  "devDependencies": { "jsdom": "^26.1.0" },
+  "license": "MIT"
+}

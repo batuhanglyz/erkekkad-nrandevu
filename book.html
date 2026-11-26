@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="{{ACCENT}}" id="themeColor">
+  <title>{{TITLE}}</title>
+  <meta name="description" content="{{DESC}}">
+  <meta property="og:title" content="{{TITLE}}">
+  <meta property="og:description" content="{{DESC}}">
+  <meta property="og:type" content="website">
+  {{ROBOTS}}
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/style.css">
+  <style>:root{--accent:{{ACCENT}}}</style>
+</head>
+<body>
+  <header class="hero-biz">
+    <div class="wrap">
+      <span class="typechip" id="typeChip" hidden></span>
+      <h1 id="bizName">Randevu</h1>
+      <p id="bizMeta"></p>
+      <div class="hero-actions" id="heroActions"></div>
+    </div>
+  </header>
+  <main class="container book-main">
+    <div id="stateMsg"></div>
+    <div id="flow">
+      <section class="card step" id="stepService">
+        <div class="step-h"><span class="num">1</span><h2>Hizmet seçin</h2><span class="hint" id="svcHint">birden fazla seçebilirsiniz</span></div>
+        <button type="button" class="rebook" id="rebook" hidden></button>
+        <div class="cats" id="cats" hidden></div>
+        <div id="services"><div class="empty">Yükleniyor…</div></div>
+      </section>
+      <section class="card step locked" id="stepStaff" hidden>
+        <div class="step-h"><span class="num">2</span><h2>Uzman seçin</h2></div>
+        <div class="staffs" id="staffList"></div>
+        <p class="small" id="staffNote" style="margin:8px 0 0" hidden></p>
+      </section>
+      <section class="card step locked" id="stepDate">
+        <div class="step-h"><span class="num">2</span><h2>Gün seçin</h2></div>
+        <div class="days" id="days"></div>
+      </section>
+      <section class="card step locked" id="stepTime">
+        <div class="step-h"><span class="num">3</span><h2>Saat seçin</h2></div>
+        <div id="times"><p class="muted" style="margin:0">Önce hizmet ve gün seçin</p></div>
+        <div id="waitBox" hidden></div>
+      </section>
+      <section class="card step locked" id="stepInfo">
+        <div class="step-h"><span class="num">4</span><h2>Bilgileriniz</h2></div>
+        <div class="summary" id="summary"></div>
+        <label for="name">Ad Soyad</label>
+        <input type="text" id="name" placeholder="Örn. Ayşe Yılmaz" autocomplete="name" maxlength="60">
+        <label for="phone">Cep telefonu</label>
+        <input type="tel" id="phone" placeholder="05xx xxx xx xx" autocomplete="tel" inputmode="tel" maxlength="20">
+        <label for="note">Not <span style="font-weight:400;text-transform:none">(isteğe bağlı)</span></label>
+        <textarea id="note" maxlength="200" placeholder="Özel isteğiniz varsa yazın (örn. saç boyu, referans fotoğraf…)"></textarea>
+        <label class="consent"><input type="checkbox" id="consent"><span>Adımın ve telefon numaramın, randevumun oluşturulması ve yönetilmesi amacıyla işletme tarafından işlenmesini kabul ediyorum.</span></label>
+        <button class="btn btn-primary" id="bookBtn">Randevuyu Onayla</button>
+        <div id="result"></div>
+      </section>
+    </div>
+
+    <section class="card" id="successCard" hidden></section>
+
+    <details class="card" id="cancelBox">
+      <summary>Randevum var, iptal etmek istiyorum</summary>
+      <div style="margin-top:14px">
+        <p class="muted">Randevu alırken ekranda görünen 6 haneli kodu ve telefon numaranızı yazın.</p>
+        <label for="cPhone">Telefon</label>
+        <input type="tel" id="cPhone" placeholder="05xx xxx xx xx" inputmode="tel" autocomplete="tel">
+        <label for="cCode">Randevu kodu</label>
+        <input type="text" id="cCode" placeholder="ABC123" maxlength="8" autocapitalize="characters" style="text-transform:uppercase;letter-spacing:.15em">
+        <button class="btn btn-outline" id="findBtn">Randevumu Bul</button>
+        <div id="myBooking"></div>
+      </div>
+    </details>
+    <div class="foot">Bu sayfa <a href="/">RandevuPro</a> ile hazırlandı</div>
+  </main>
+  <div class="sticky-bar" id="bar" hidden><div class="sticky-in"><div class="sum" id="barSum"></div><button class="btn btn-primary" id="barBtn">Devam</button></div></div>
+  <div class="toast" id="toast"></div>
+  <script src="/common.js"></script>
+  <script src="/book.js"></script>
+</body>
+</html>

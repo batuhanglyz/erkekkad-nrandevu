@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: randevupro
+    runtime: node
+    plan: starter
+    buildCommand: echo "bağımlılık yok"
+    startCommand: node server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATA_DIR
+        value: /var/data
+      - key: SUPER_PASSWORD
+        sync: false
+    disk:
+      name: data
+      mountPath: /var/data
+      sizeGB: 1

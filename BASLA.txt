@@ -1,0 +1,17 @@
+RANDEVUPRO v4 — HIZLI BAŞLANGIÇ
+================================
+1) Node.js LTS kurun (https://nodejs.org)
+2) Windows: BASLAT.bat'a çift tıklayın.   Mac/Linux: ./baslat.sh
+3) Tarayıcıda açın:
+   http://localhost:3000           → Tanıtım sayfası
+   http://localhost:3000/demo-karma → Kadın + erkek (karma salon) demosu
+   http://localhost:3000/demo       → Erkek berber demosu
+   http://localhost:3000/demo-kuafor→ Kadın kuaför demosu
+   Demo panel: /demo-karma/admin  şifre: berber123
+   Süper panel: http://localhost:3000/super   şifre: super123 (hemen değiştirin)
+
+Yeni işletme: /super → "Yeni işletme" → türü seçin (Erkek berber / Kadın kuaför / Karma salon).
+İşletme ilk girişte: Ayarlar → hizmet, uzman, saat bilgilerini düzenler; Paylaş → link + QR.
+
+Eski (v3) veriniz varsa data/db.json dosyasını yeni klasördeki data/ içine koyun; ilk açılışta otomatik v4'e çevrilir.
+Önce /super → Yedek → "Yedeği indir" ile yedek alın.
